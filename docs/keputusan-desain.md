@@ -1,0 +1,36 @@
+# Keputusan Desain ERP Batik
+
+Hasil sesi grilling. Status: DRAFT, belum ada kode.
+
+## Sudah diputuskan
+
+- Usaha: produsen sampai retail. Satu usaha (single-tenant), 3-10 pengguna. Dibangun dari nol.
+- MVP: Master Data, Inventory bahan baku, Production Planning dan Control, Pengrajin, QC, Costing/HPP, Finished Goods, User Management, Dashboard dasar. Purchasing, Sales, Finance dan Reporting menyusul.
+- Penerimaan bahan di MVP dicatat manual sebagai penyesuaian stok sampai Purchasing ada.
+- WO = satu batch, progres dilacak per tahap dengan qty. Barcode/SKU dibuat di Gudang Produk Jadi.
+- Rute tahapan produksi dikonfigurasi per jenis batik di Master Data.
+- Pengrajin: upah borongan per tahap, direkap mingguan. Tanpa penggajian penuh.
+- QC mencatat lulus / rework / reject. QC memilih tahap tujuan rework. Biaya rework tetap di WO yang sama. Reject bisa dijual sebagai grade B.
+- Bahan kurang: WO berstatus "menunggu bahan", tampilkan daftar kekurangan.
+- Peran: Pemilik, Admin, Pengawas, Gudang, QC (peran sendiri).
+- UI bahasa Indonesia, Rupiah, tanggal dd/mm/yyyy.
+- Stack: TypeScript full-stack (Next.js), PostgreSQL, mobile-first, satu aplikasi tunggal.
+- Pengembangan lokal dengan git lokal. PostgreSQL via Docker Compose (Colima). Belum ada server, remote GitHub menyusul.
+- HPP: bahan per lot (harga per pembelian, FIFO otomatis, bisa pilih lot manual), upah dari hasil kerja per tahap, overhead dari biaya riil. HPP dihitung riil per WO.
+- Overhead riil diinput admin per bulan per jenis biaya. HPP berstatus sementara (bahan + upah) sampai tutup bulan, lalu final. Overhead dibagi rata ke semua item produksi.
+- SKU = motif + jenis batik + ukuran (warna cenderung ikut SKU). BOM sebagai estimasi, pemakaian aktual dicatat per WO, selisih ditampilkan.
+
+- Overhead bulanan dibagi rata per unit (lulus + grade B) dari semua WO yang lolos QC di bulan itu. WO dihitung di bulan selesai. Pembagi dibuat sebagai satu aturan yang mudah diganti.
+- Presisi: uang dan biaya 2 desimal di database, dibulatkan hanya saat tampil. Jumlah bahan 3 desimal. Unit beli dan unit pakai boleh beda dengan faktor konversi di Master Data.
+- Stok = pergerakan stok yang tidak bisa diedit atau dihapus (siapa, kapan, alasan). Koreksi lewat entri pembalik. Saldo = jumlah pergerakan.
+- Tutup bulan mengunci WO selesai, upah dan pergerakan stok bulan itu. Hanya Pemilik yang bisa membuka kunci, dengan catatan alasan.
+- Tarif upah di-snapshot saat hasil kerja dicatat.
+- Aturan biaya reject dibangun sebagai modul terpisah dengan aturan bawaan, ditandai "menunggu konfirmasi client".
+- Urutan bangun (irisan vertikal, tiap irisan dengan TDD): 1 kerangka + login + peran; 2 Master Data; 3 Inventory (lot, FIFO); 4 WO + progres tahap; 5 hasil kerja + rekap upah; 6 QC; 7 HPP, overhead, tutup bulan; 8 gudang produk jadi + barcode; 9 dashboard.
+
+- Hak akses (L = lihat, U = ubah/input): Pemilik lihat semua, hanya Pemilik yang tutup bulan dan buka kunci. Admin: master data, stok, WO, upah, input overhead. Pengawas: input progres tahap dan hasil kerja, tanpa harga/HPP/upah. Gudang: stok bahan dan produk jadi. QC: input QC. Dashboard dibatasi per peran. Pengrajin tidak punya akun, hasil kerjanya diinput pengawas.
+- Tidak ada penghapusan permanen, hanya arsip.
+
+## Terbuka (menunggu client)
+
+- **Biaya reject dan rework dalam HPP.** Usulan sementara: total biaya WO dibagi rata ke unit yang jadi (lulus + grade B), biaya afkir ditanggung unit yang jadi, laporan menampilkan "biaya akibat reject/rework" sebagai informasi. Perlu konfirmasi client. Aturan ini harus mudah diganti.
