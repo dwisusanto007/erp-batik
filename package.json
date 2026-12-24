@@ -15,8 +15,7 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "npm run test:int",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "db": "docker start erp-db 2>/dev/null || docker run -d --name erp-db -e POSTGRES_USER=erp -e POSTGRES_PASSWORD=erp -e POSTGRES_DB=erp -p 127.0.0.1:5433:5432 -v erp-pgdata:/var/lib/postgresql/data postgres:16-alpine",
-    "pretest:int": "docker exec erp-db psql -U erp -d postgres -c \"drop database if exists erp_test\" -c \"create database erp_test\""
+    "db": "docker start erp-db 2>/dev/null || docker run -d --name erp-db -e POSTGRES_USER=erp -e POSTGRES_PASSWORD=erp -e POSTGRES_DB=erp -p 127.0.0.1:5433:5432 -v erp-pgdata:/var/lib/postgresql/data postgres:16-alpine"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",
@@ -35,12 +34,14 @@
   "devDependencies": {
     "@testing-library/react": "16.3.0",
     "@types/node": "22.19.9",
+    "@types/pg": "^8.23.1",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "4.5.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
     "jsdom": "28.0.0",
+    "pg": "^8.23.1",
     "prettier": "^3.4.2",
     "tsx": "4.23.15",
     "typescript": "5.7.3",

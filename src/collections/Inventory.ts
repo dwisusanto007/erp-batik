@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 
 import { hanya, tidakBoleh } from '@/access'
 import { bulatkan } from '@/lib/stok'
+import { segarkanMenungguBahan } from '@/lib/wo'
 
 const lihatHarga = hanya('pemilik', 'admin')
 const bolehInputStok = hanya('pemilik', 'admin', 'gudang')
@@ -37,6 +38,7 @@ export const Lot: CollectionConfig = {
             data: { lot: doc.id, jenis: 'penerimaan', jumlah: doc.jumlah, alasan: 'Penerimaan bahan' },
             req,
           })
+          await segarkanMenungguBahan(req.payload, req)
         }
       },
     ],
@@ -120,6 +122,7 @@ export const PergerakanStok: CollectionConfig = {
       ],
     },
     { name: 'jumlah', label: 'Jumlah (+ masuk, - keluar)', type: 'number', required: true },
+    { name: 'wo', label: 'WO', type: 'relationship', relationTo: 'wo' },
     { name: 'alasan', label: 'Alasan', type: 'text' },
     { name: 'tanggal', type: 'date', defaultValue: () => new Date().toISOString() },
     { name: 'oleh', label: 'Oleh', type: 'relationship', relationTo: 'users', admin: { readOnly: true } },

@@ -77,6 +77,8 @@ export interface Config {
     sku: Sku;
     lot: Lot;
     'pergerakan-stok': PergerakanStok;
+    wo: Wo;
+    'pemakaian-bahan': PemakaianBahan;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -94,6 +96,8 @@ export interface Config {
     sku: SkuSelect<false> | SkuSelect<true>;
     lot: LotSelect<false> | LotSelect<true>;
     'pergerakan-stok': PergerakanStokSelect<false> | PergerakanStokSelect<true>;
+    wo: WoSelect<false> | WoSelect<true>;
+    'pemakaian-bahan': PemakaianBahanSelect<false> | PemakaianBahanSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -285,11 +289,55 @@ export interface PergerakanStok {
   bahan?: (number | null) | BahanBaku;
   jenis: 'penerimaan' | 'pemakaian' | 'koreksi';
   jumlah: number;
+  wo?: (number | null) | Wo;
   alasan?: string | null;
   tanggal?: string | null;
   oleh?: (number | null) | User;
   harga?: number | null;
   nilai?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "wo".
+ */
+export interface Wo {
+  id: number;
+  nomor?: string | null;
+  sku: number | Sku;
+  jumlah: number;
+  status?: ('menunggu-bahan' | 'siap' | 'berjalan' | 'selesai') | null;
+  kekuranganBahan?:
+    | {
+        bahan?: (number | null) | BahanBaku;
+        kurang?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  bomVsAktual?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pemakaian-bahan".
+ */
+export interface PemakaianBahan {
+  id: number;
+  wo: number | Wo;
+  bahan: number | BahanBaku;
+  jumlah: number;
+  lot?: (number | null) | Lot;
+  biaya?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -356,6 +404,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pergerakan-stok';
         value: number | PergerakanStok;
+      } | null)
+    | ({
+        relationTo: 'wo';
+        value: number | Wo;
+      } | null)
+    | ({
+        relationTo: 'pemakaian-bahan';
+        value: number | PemakaianBahan;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -541,11 +597,45 @@ export interface PergerakanStokSelect<T extends boolean = true> {
   bahan?: T;
   jenis?: T;
   jumlah?: T;
+  wo?: T;
   alasan?: T;
   tanggal?: T;
   oleh?: T;
   harga?: T;
   nilai?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "wo_select".
+ */
+export interface WoSelect<T extends boolean = true> {
+  nomor?: T;
+  sku?: T;
+  jumlah?: T;
+  status?: T;
+  kekuranganBahan?:
+    | T
+    | {
+        bahan?: T;
+        kurang?: T;
+        id?: T;
+      };
+  bomVsAktual?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pemakaian-bahan_select".
+ */
+export interface PemakaianBahanSelect<T extends boolean = true> {
+  wo?: T;
+  bahan?: T;
+  jumlah?: T;
+  lot?: T;
+  biaya?: T;
   updatedAt?: T;
   createdAt?: T;
 }
