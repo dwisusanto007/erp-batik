@@ -22,6 +22,7 @@
     "@payloadcms/next": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",
     "@payloadcms/ui": "3.97.0",
+    "bwip-js": "^4.11.4",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",

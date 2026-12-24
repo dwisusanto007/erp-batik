@@ -83,6 +83,7 @@ export interface Config {
     qc: Qc;
     overhead: Overhead;
     'tutup-bulan': TutupBulan;
+    'produk-jadi': ProdukJadi;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -106,6 +107,7 @@ export interface Config {
     qc: QcSelect<false> | QcSelect<true>;
     overhead: OverheadSelect<false> | OverheadSelect<true>;
     'tutup-bulan': TutupBulanSelect<false> | TutupBulanSelect<true>;
+    'produk-jadi': ProdukJadiSelect<false> | ProdukJadiSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -437,6 +439,24 @@ export interface TutupBulan {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "produk-jadi".
+ */
+export interface ProdukJadi {
+  id: number;
+  sku: number | Sku;
+  grade: 'A' | 'B';
+  jenis: 'hasil-qc' | 'keluar' | 'koreksi';
+  jumlah: number;
+  wo?: (number | null) | Wo;
+  alasan?: string | null;
+  tanggal?: string | null;
+  oleh?: (number | null) | User;
+  hppPerUnit?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -522,6 +542,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tutup-bulan';
         value: number | TutupBulan;
+      } | null)
+    | ({
+        relationTo: 'produk-jadi';
+        value: number | ProdukJadi;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -812,6 +836,23 @@ export interface TutupBulanSelect<T extends boolean = true> {
   alasanBuka?: T;
   tanggalTutup?: T;
   ringkasan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "produk-jadi_select".
+ */
+export interface ProdukJadiSelect<T extends boolean = true> {
+  sku?: T;
+  grade?: T;
+  jenis?: T;
+  jumlah?: T;
+  wo?: T;
+  alasan?: T;
+  tanggal?: T;
+  oleh?: T;
+  hppPerUnit?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -72,6 +72,16 @@ export const Qc: CollectionConfig = {
           },
           req,
         })
+        // Unit yang lolos masuk Gudang Produk Jadi: lulus sebagai grade A, Grade B sebagai grade B.
+        const masuk = [['A', doc.lulus], ['B', doc.gradeB]] as const
+        for (const [grade, jumlahMasuk] of masuk) {
+          if (!jumlahMasuk) continue
+          await payload.create({
+            collection: 'produk-jadi',
+            data: { sku: idDari(wo.sku), grade, jenis: 'hasil-qc', jumlah: jumlahMasuk, wo: wo.id, tanggal: doc.tanggal },
+            req,
+          })
+        }
       },
     ],
   },
