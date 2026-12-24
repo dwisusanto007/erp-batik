@@ -75,6 +75,8 @@ export interface Config {
     pengrajin: Pengrajin;
     'tarif-upah': TarifUpah;
     sku: Sku;
+    lot: Lot;
+    'pergerakan-stok': PergerakanStok;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +92,8 @@ export interface Config {
     pengrajin: PengrajinSelect<false> | PengrajinSelect<true>;
     'tarif-upah': TarifUpahSelect<false> | TarifUpahSelect<true>;
     sku: SkuSelect<false> | SkuSelect<true>;
+    lot: LotSelect<false> | LotSelect<true>;
+    'pergerakan-stok': PergerakanStokSelect<false> | PergerakanStokSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -257,6 +261,40 @@ export interface Sku {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lot".
+ */
+export interface Lot {
+  id: number;
+  bahan: number | BahanBaku;
+  tanggal: string;
+  jumlahBeli: number;
+  hargaPerSatuanBeli: number;
+  jumlah?: number | null;
+  hargaPerSatuanPakai?: number | null;
+  sisa?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pergerakan-stok".
+ */
+export interface PergerakanStok {
+  id: number;
+  lot: number | Lot;
+  bahan?: (number | null) | BahanBaku;
+  jenis: 'penerimaan' | 'pemakaian' | 'koreksi';
+  jumlah: number;
+  alasan?: string | null;
+  tanggal?: string | null;
+  oleh?: (number | null) | User;
+  harga?: number | null;
+  nilai?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -310,6 +348,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sku';
         value: number | Sku;
+      } | null)
+    | ({
+        relationTo: 'lot';
+        value: number | Lot;
+      } | null)
+    | ({
+        relationTo: 'pergerakan-stok';
+        value: number | PergerakanStok;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -468,6 +514,38 @@ export interface SkuSelect<T extends boolean = true> {
         id?: T;
       };
   arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lot_select".
+ */
+export interface LotSelect<T extends boolean = true> {
+  bahan?: T;
+  tanggal?: T;
+  jumlahBeli?: T;
+  hargaPerSatuanBeli?: T;
+  jumlah?: T;
+  hargaPerSatuanPakai?: T;
+  sisa?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pergerakan-stok_select".
+ */
+export interface PergerakanStokSelect<T extends boolean = true> {
+  lot?: T;
+  bahan?: T;
+  jenis?: T;
+  jumlah?: T;
+  alasan?: T;
+  tanggal?: T;
+  oleh?: T;
+  harga?: T;
+  nilai?: T;
   updatedAt?: T;
   createdAt?: T;
 }
