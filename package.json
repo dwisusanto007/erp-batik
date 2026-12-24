@@ -15,7 +15,8 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "npm run test:int",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "db": "docker start erp-db 2>/dev/null || docker run -d --name erp-db -e POSTGRES_USER=erp -e POSTGRES_PASSWORD=erp -e POSTGRES_DB=erp -p 127.0.0.1:5433:5432 -v erp-pgdata:/var/lib/postgresql/data postgres:16-alpine"
+    "db": "docker start erp-db 2>/dev/null || docker run -d --name erp-db -e POSTGRES_USER=erp -e POSTGRES_PASSWORD=erp -e POSTGRES_DB=erp -p 127.0.0.1:5433:5432 -v erp-pgdata:/var/lib/postgresql/data postgres:16-alpine",
+    "pretest:int": "docker exec erp-db psql -U erp -d postgres -c \"drop database if exists erp_test\" -c \"create database erp_test\""
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",

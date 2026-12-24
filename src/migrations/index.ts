@@ -1,9 +1,15 @@
 import * as migration_20261224_020631_awal from './20261224_020631_awal';
+import * as migration_20261224_021246_master_data from './20261224_021246_master_data';
 
 export const migrations = [
   {
     up: migration_20261224_020631_awal.up,
     down: migration_20261224_020631_awal.down,
-    name: '20261224_020631_awal'
+    name: '20261224_020631_awal',
+  },
+  {
+    up: migration_20261224_021246_master_data.up,
+    down: migration_20261224_021246_master_data.down,
+    name: '20261224_021246_master_data'
   },
 ];

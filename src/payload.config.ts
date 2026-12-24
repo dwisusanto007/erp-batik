@@ -6,6 +6,8 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
+import { BahanBaku, JenisBatik, Motif, Pengrajin, TarifUpah, Tahap } from './collections/MasterData'
+import { Sku } from './collections/Sku'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -17,7 +19,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users],
+  collections: [Users, Tahap, JenisBatik, Motif, BahanBaku, Pengrajin, TarifUpah, Sku],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

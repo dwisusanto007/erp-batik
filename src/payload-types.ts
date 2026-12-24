@@ -68,6 +68,13 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    tahap: Tahap;
+    'jenis-batik': JenisBatik;
+    motif: Motif;
+    'bahan-baku': BahanBaku;
+    pengrajin: Pengrajin;
+    'tarif-upah': TarifUpah;
+    sku: Sku;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,6 +83,13 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    tahap: TahapSelect<false> | TahapSelect<true>;
+    'jenis-batik': JenisBatikSelect<false> | JenisBatikSelect<true>;
+    motif: MotifSelect<false> | MotifSelect<true>;
+    'bahan-baku': BahanBakuSelect<false> | BahanBakuSelect<true>;
+    pengrajin: PengrajinSelect<false> | PengrajinSelect<true>;
+    'tarif-upah': TarifUpahSelect<false> | TarifUpahSelect<true>;
+    sku: SkuSelect<false> | SkuSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -144,6 +158,105 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tahap".
+ */
+export interface Tahap {
+  id: number;
+  nama: string;
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jenis-batik".
+ */
+export interface JenisBatik {
+  id: number;
+  nama: string;
+  rute: {
+    tahap: number | Tahap;
+    id?: string | null;
+  }[];
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "motif".
+ */
+export interface Motif {
+  id: number;
+  nama: string;
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bahan-baku".
+ */
+export interface BahanBaku {
+  id: number;
+  nama: string;
+  satuanPakai: string;
+  satuanBeli: string;
+  faktorKonversi: number;
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pengrajin".
+ */
+export interface Pengrajin {
+  id: number;
+  nama: string;
+  jenis?: ('karyawan' | 'luar') | null;
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tarif-upah".
+ */
+export interface TarifUpah {
+  id: number;
+  tahap: number | Tahap;
+  jenisBatik?: (number | null) | JenisBatik;
+  tarif: number;
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sku".
+ */
+export interface Sku {
+  id: number;
+  motif: number | Motif;
+  jenisBatik: number | JenisBatik;
+  ukuran: string;
+  warna?: string | null;
+  kode?: string | null;
+  barcode?: string | null;
+  resep?:
+    | {
+        bahan: number | BahanBaku;
+        jumlah: number;
+        id?: string | null;
+      }[]
+    | null;
+  arsip?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -165,10 +278,39 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
-  document?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
+  document?:
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: 'tahap';
+        value: number | Tahap;
+      } | null)
+    | ({
+        relationTo: 'jenis-batik';
+        value: number | JenisBatik;
+      } | null)
+    | ({
+        relationTo: 'motif';
+        value: number | Motif;
+      } | null)
+    | ({
+        relationTo: 'bahan-baku';
+        value: number | BahanBaku;
+      } | null)
+    | ({
+        relationTo: 'pengrajin';
+        value: number | Pengrajin;
+      } | null)
+    | ({
+        relationTo: 'tarif-upah';
+        value: number | TarifUpah;
+      } | null)
+    | ({
+        relationTo: 'sku';
+        value: number | Sku;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -234,6 +376,100 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tahap_select".
+ */
+export interface TahapSelect<T extends boolean = true> {
+  nama?: T;
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "jenis-batik_select".
+ */
+export interface JenisBatikSelect<T extends boolean = true> {
+  nama?: T;
+  rute?:
+    | T
+    | {
+        tahap?: T;
+        id?: T;
+      };
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "motif_select".
+ */
+export interface MotifSelect<T extends boolean = true> {
+  nama?: T;
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bahan-baku_select".
+ */
+export interface BahanBakuSelect<T extends boolean = true> {
+  nama?: T;
+  satuanPakai?: T;
+  satuanBeli?: T;
+  faktorKonversi?: T;
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pengrajin_select".
+ */
+export interface PengrajinSelect<T extends boolean = true> {
+  nama?: T;
+  jenis?: T;
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tarif-upah_select".
+ */
+export interface TarifUpahSelect<T extends boolean = true> {
+  tahap?: T;
+  jenisBatik?: T;
+  tarif?: T;
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sku_select".
+ */
+export interface SkuSelect<T extends boolean = true> {
+  motif?: T;
+  jenisBatik?: T;
+  ukuran?: T;
+  warna?: T;
+  kode?: T;
+  barcode?: T;
+  resep?:
+    | T
+    | {
+        bahan?: T;
+        jumlah?: T;
+        id?: T;
+      };
+  arsip?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
