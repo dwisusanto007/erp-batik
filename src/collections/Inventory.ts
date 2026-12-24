@@ -2,6 +2,7 @@ import { APIError } from 'payload'
 import type { CollectionConfig } from 'payload'
 
 import { hanya, tidakBoleh } from '@/access'
+import { pastikanBulanTerbuka } from '@/lib/periode'
 import { bulatkan } from '@/lib/stok'
 import { segarkanMenungguBahan } from '@/lib/wo'
 
@@ -82,6 +83,7 @@ export const PergerakanStok: CollectionConfig = {
   hooks: {
     beforeChange: [
       async ({ data, req }) => {
+        await pastikanBulanTerbuka(req.payload, req, data.tanggal)
         const lot = await req.payload.findByID({ collection: 'lot', id: data.lot, req, depth: 0 })
         if (bulatkan((lot.sisa ?? 0) + data.jumlah) < 0) {
           throw new APIError('Saldo Lot tidak boleh negatif.', 400)

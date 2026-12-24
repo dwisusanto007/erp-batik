@@ -81,6 +81,8 @@ export interface Config {
     'pemakaian-bahan': PemakaianBahan;
     'hasil-kerja': HasilKerja;
     qc: Qc;
+    overhead: Overhead;
+    'tutup-bulan': TutupBulan;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -102,6 +104,8 @@ export interface Config {
     'pemakaian-bahan': PemakaianBahanSelect<false> | PemakaianBahanSelect<true>;
     'hasil-kerja': HasilKerjaSelect<false> | HasilKerjaSelect<true>;
     qc: QcSelect<false> | QcSelect<true>;
+    overhead: OverheadSelect<false> | OverheadSelect<true>;
+    'tutup-bulan': TutupBulanSelect<false> | TutupBulanSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -325,6 +329,17 @@ export interface Wo {
   gradeB?: number | null;
   tanggalSelesai?: string | null;
   bulanSelesai?: string | null;
+  overheadAlokasi?: number | null;
+  hppFinal?: number | null;
+  hpp?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   bomVsAktual?:
     | {
         [k: string]: unknown;
@@ -382,6 +397,41 @@ export interface Qc {
   gradeB?: number | null;
   tanggal: string;
   catatan?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "overhead".
+ */
+export interface Overhead {
+  id: number;
+  bulan: string;
+  jenis: string;
+  jumlah: number;
+  catatan?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tutup-bulan".
+ */
+export interface TutupBulan {
+  id: number;
+  bulan: string;
+  status?: ('tutup' | 'dibuka') | null;
+  alasanBuka?: string | null;
+  tanggalTutup?: string | null;
+  ringkasan?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -464,6 +514,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'qc';
         value: number | Qc;
+      } | null)
+    | ({
+        relationTo: 'overhead';
+        value: number | Overhead;
+      } | null)
+    | ({
+        relationTo: 'tutup-bulan';
+        value: number | TutupBulan;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -680,6 +738,9 @@ export interface WoSelect<T extends boolean = true> {
   gradeB?: T;
   tanggalSelesai?: T;
   bulanSelesai?: T;
+  overheadAlokasi?: T;
+  hppFinal?: T;
+  hpp?: T;
   bomVsAktual?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -726,6 +787,31 @@ export interface QcSelect<T extends boolean = true> {
   gradeB?: T;
   tanggal?: T;
   catatan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "overhead_select".
+ */
+export interface OverheadSelect<T extends boolean = true> {
+  bulan?: T;
+  jenis?: T;
+  jumlah?: T;
+  catatan?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tutup-bulan_select".
+ */
+export interface TutupBulanSelect<T extends boolean = true> {
+  bulan?: T;
+  status?: T;
+  alasanBuka?: T;
+  tanggalTutup?: T;
+  ringkasan?: T;
   updatedAt?: T;
   createdAt?: T;
 }

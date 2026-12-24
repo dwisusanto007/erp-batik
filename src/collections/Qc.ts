@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 
 import { hanya, tidakBoleh } from '@/access'
+import { pastikanBulanTerbuka } from '@/lib/periode'
 import { bulanDari } from '@/lib/waktu'
 
 const idDari = (x: any) => (typeof x === 'object' && x ? x.id : x)
@@ -23,6 +24,7 @@ export const Qc: CollectionConfig = {
     beforeChange: [
       async ({ data, req }) => {
         const { payload } = req
+        await pastikanBulanTerbuka(payload, req, data.tanggal)
         const [lulus, rework, afkir, gradeB] = [data.lulus ?? 0, data.rework ?? 0, data.afkir ?? 0, data.gradeB ?? 0]
         if ([lulus, rework, afkir, gradeB].some((x) => x < 0)) throw new APIError('Jumlah tidak boleh negatif.', 400)
         if (lulus + rework + afkir === 0) throw new APIError('Isi minimal satu jumlah.', 400)

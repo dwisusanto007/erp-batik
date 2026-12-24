@@ -1,9 +1,10 @@
 import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 
-import { hanya, login, tidakBoleh } from '@/access'
+import { hanya, login, roleOf, tidakBoleh } from '@/access'
 import { ambilFifo, bulatkan } from '@/lib/stok'
 import { bulanDari } from '@/lib/waktu'
+import { hitungHpp } from '@/lib/hpp'
 import { hitungKekurangan } from '@/lib/wo'
 
 const idDari = (x: any) => (typeof x === 'object' && x ? x.id : x)
@@ -54,6 +55,9 @@ export const Wo: CollectionConfig = {
           const a = bulatkan(aktual.get(idDari(r.bahan)) ?? 0)
           return { bahan: idDari(r.bahan), nama: r.bahan?.nama, standar, aktual: a, selisih: bulatkan(a - standar) }
         })
+        if (!req.user || ['pemilik', 'admin'].includes(roleOf(req.user) as string)) {
+          doc.hpp = await hitungHpp(req.payload, doc, req)
+        }
         return doc
       },
     ],
@@ -92,6 +96,9 @@ export const Wo: CollectionConfig = {
     { name: 'gradeB', label: 'Grade B', type: 'number', defaultValue: 0, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
     { name: 'tanggalSelesai', label: 'Tanggal selesai', type: 'date', admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
     { name: 'bulanSelesai', label: 'Bulan selesai (YYYY-MM)', type: 'text', index: true, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
+    { name: 'overheadAlokasi', label: 'Overhead dialokasikan (Rp)', type: 'number', admin: { readOnly: true }, access: { read: hanya('pemilik', 'admin'), create: tidakBoleh, update: tidakBoleh } },
+    { name: 'hppFinal', label: 'HPP final per unit (Rp)', type: 'number', admin: { readOnly: true }, access: { read: hanya('pemilik', 'admin'), create: tidakBoleh, update: tidakBoleh } },
+    { name: 'hpp', label: 'HPP', type: 'json', virtual: true, admin: { readOnly: true }, access: { read: hanya('pemilik', 'admin') } },
     { name: 'bomVsAktual', label: 'Resep standar vs aktual', type: 'json', virtual: true, admin: { readOnly: true } },
   ],
 }

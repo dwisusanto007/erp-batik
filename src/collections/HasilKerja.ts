@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 
 import { hanya, roleOf, tidakBoleh } from '@/access'
+import { pastikanBulanTerbuka } from '@/lib/periode'
 import { bulatkan } from '@/lib/stok'
 
 const idDari = (x: any) => (typeof x === 'object' && x ? x.id : x)
@@ -23,6 +24,7 @@ export const HasilKerja: CollectionConfig = {
     beforeChange: [
       async ({ data, req }) => {
         const { payload } = req
+        await pastikanBulanTerbuka(payload, req, data.tanggal)
         if (data.jumlah === 0) throw new APIError('Jumlah tidak boleh nol.', 400)
         if (data.jumlah < 0 && !['pemilik', 'admin'].includes(roleOf(req.user) as string)) {
           throw new APIError('Hanya Admin atau Pemilik yang boleh mengoreksi dengan jumlah negatif.', 403)
