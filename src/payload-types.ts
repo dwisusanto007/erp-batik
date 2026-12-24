@@ -79,6 +79,7 @@ export interface Config {
     'pergerakan-stok': PergerakanStok;
     wo: Wo;
     'pemakaian-bahan': PemakaianBahan;
+    'hasil-kerja': HasilKerja;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -98,6 +99,7 @@ export interface Config {
     'pergerakan-stok': PergerakanStokSelect<false> | PergerakanStokSelect<true>;
     wo: WoSelect<false> | WoSelect<true>;
     'pemakaian-bahan': PemakaianBahanSelect<false> | PemakaianBahanSelect<true>;
+    'hasil-kerja': HasilKerjaSelect<false> | HasilKerjaSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -343,6 +345,23 @@ export interface PemakaianBahan {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hasil-kerja".
+ */
+export interface HasilKerja {
+  id: number;
+  wo: number | Wo;
+  tahap: number | Tahap;
+  pengrajin: number | Pengrajin;
+  jumlah: number;
+  tanggal: string;
+  catatan?: string | null;
+  tarif?: number | null;
+  upah?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -412,6 +431,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pemakaian-bahan';
         value: number | PemakaianBahan;
+      } | null)
+    | ({
+        relationTo: 'hasil-kerja';
+        value: number | HasilKerja;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -636,6 +659,22 @@ export interface PemakaianBahanSelect<T extends boolean = true> {
   jumlah?: T;
   lot?: T;
   biaya?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hasil-kerja_select".
+ */
+export interface HasilKerjaSelect<T extends boolean = true> {
+  wo?: T;
+  tahap?: T;
+  pengrajin?: T;
+  jumlah?: T;
+  tanggal?: T;
+  catatan?: T;
+  tarif?: T;
+  upah?: T;
   updatedAt?: T;
   createdAt?: T;
 }

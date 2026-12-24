@@ -10,6 +10,9 @@ import { BahanBaku, JenisBatik, Motif, Pengrajin, TarifUpah, Tahap } from './col
 import { Sku } from './collections/Sku'
 import { Lot, PergerakanStok } from './collections/Inventory'
 import { PemakaianBahan, Wo } from './collections/Wo'
+import { HasilKerja } from './collections/HasilKerja'
+import { rekapUpah } from './lib/upah'
+import { roleOf } from './access'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -21,7 +24,20 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Tahap, JenisBatik, Motif, BahanBaku, Pengrajin, TarifUpah, Sku, Lot, PergerakanStok, Wo, PemakaianBahan],
+  collections: [Users, Tahap, JenisBatik, Motif, BahanBaku, Pengrajin, TarifUpah, Sku, Lot, PergerakanStok, Wo, PemakaianBahan, HasilKerja],
+  endpoints: [
+    {
+      // GET /api/rekap-upah?dari=YYYY-MM-DD&sampai=YYYY-MM-DD
+      path: '/rekap-upah',
+      method: 'get',
+      handler: async (req) => {
+        if (!['pemilik', 'admin'].includes(roleOf(req.user) as string)) return Response.json({ error: 'Tidak diizinkan' }, { status: 403 })
+        const q = req.query as Record<string, string>
+        if (!q.dari || !q.sampai) return Response.json({ error: 'Isi dari dan sampai (YYYY-MM-DD)' }, { status: 400 })
+        return Response.json(await rekapUpah(req.payload, q.dari, q.sampai))
+      },
+    },
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
