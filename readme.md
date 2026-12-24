@@ -11,8 +11,10 @@ cp .env.example .env     # isi PAYLOAD_SECRET
 npm install
 npm run db               # PostgreSQL di port 5433 (container erp-db)
 npm run dev              # http://localhost:3000, pengguna pertama otomatis Pemilik
-npm test
+npm test                 # tiap file tes memakai database erp_t_* sendiri
 ```
+
+Endpoint tambahan: `/api/rekap-upah`, `/api/stok-produk-jadi`, `/api/barcode/:id`.
 
 ## Skema database
 

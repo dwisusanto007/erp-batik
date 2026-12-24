@@ -38,7 +38,7 @@ describe('Gudang Produk Jadi', () => {
 
   it('Gudang bisa mengeluarkan stok dan koreksi, tetapi tidak boleh membuat saldo negatif', async () => {
     await t.buat('produk-jadi', { sku: sku.id, grade: 'A', jenis: 'keluar', jumlah: -3, alasan: 'dijual' }, gudang)
-    expect((await stok()).gradeA).toBe(4)
+    expect((await stok())!.gradeA).toBe(4)
     await expect(t.buat('produk-jadi', { sku: sku.id, grade: 'A', jenis: 'keluar', jumlah: -5 }, gudang)).rejects.toThrow(/saldo/i)
   })
 

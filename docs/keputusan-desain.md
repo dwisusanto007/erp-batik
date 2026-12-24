@@ -33,6 +33,35 @@ Hasil sesi grilling. Status: DRAFT, belum ada kode.
 - WO dihitung di bulan saat unit terakhirnya lolos QC (termasuk hasil Rework). Disepakati internal, dicatat untuk diubah jika client meminta.
 - Tarif Upah dipakai per catatan Hasil Kerja (tarif saat dicatat), jadi satu WO bisa memuat tarif berbeda antar catatan. Menunggu konfirmasi client (lihat bagian Terbuka).
 
+## Keputusan saat implementasi MVP
+
+Diputuskan sendiri saat membangun, untuk ditinjau di code review.
+
+- Kerangka: Payload CMS (lihat ADR 0003). Input data memakai panel admin Payload, belum ada layar mobile khusus.
+- Aksi dimodelkan sebagai pembuatan catatan: Pemakaian Bahan, Hasil Kerja, QC, dan Tutup Bulan dijalankan dengan membuat catatan baru, tanpa tombol khusus.
+- Pengguna hanya dikelola Pemilik.
+- Gudang boleh memasukkan harga saat mencatat Lot tetapi tidak bisa melihatnya lagi. Harga, tarif, upah, overhead, dan HPP hanya terlihat oleh Pemilik dan Admin.
+- Hasil Kerja dan QC tidak bisa diedit. Koreksi Hasil Kerja lewat catatan berjumlah negatif oleh Admin atau Pemilik. QC belum punya mekanisme koreksi.
+- WO selesai bila jumlah lulus + afkir sama dengan jumlah WO. Unit rework diperiksa lagi lewat catatan QC berikutnya.
+- Afkir sudah termasuk Grade B. Unit yang menanggung biaya = lulus + Grade B (aturan sementara, `src/lib/aturanReject.ts`).
+- Tahap pertama baru bisa dimulai bila bahan cukup (status siap). Hasil Kerja pertama mengubah status menjadi berjalan.
+- Kunci periode berlaku untuk Hasil Kerja, Pergerakan Stok bahan, QC, dan Overhead menurut tanggal catatan. Gudang Produk Jadi tidak dikunci.
+- Menutup bulan lagi setelah dibuka otomatis menghitung ulang HPP final.
+- Barcode SKU memakai EAN-13 dengan awalan 200 (pemakaian internal), gambar PNG lewat `/api/barcode/:id`.
+- Rekap Upah berupa endpoint JSON `/api/rekap-upah?dari=&sampai=` untuk Pemilik dan Admin, belum ada layar.
+- Basis data dev berjalan di port 5433 karena PostgreSQL native di Mac ini memakai 5432.
+
+## Batasan yang diketahui
+
+- Stok tidak dicadangkan antar WO. Dua WO bisa sama-sama berstatus siap untuk bahan yang sama.
+- Tidak ada perlindungan balapan data saat dua orang mengambil Lot yang sama secara bersamaan.
+- Rework belum menghitung jumlah per tahap, hanya QC yang membatasi total.
+- Dashboard berupa tabel sederhana.
+- Tidak ada pengiriman email, jadi fitur lupa kata sandi belum berfungsi.
+- Tidak ada Purchasing, Sales, Finance, dan Reporting (di luar MVP).
+- Linting belum dipasang (konfigurasi bawaan templat rusak dan dihapus).
+- `docker compose` rusak di Mac ini (symlink ke Docker Desktop yang sudah dihapus), jadi dev memakai `npm run db`. File compose dipakai untuk server.
+
 ## Terbuka (menunggu client)
 
 - **Biaya reject dan rework dalam HPP.** Usulan sementara: total biaya WO dibagi rata ke unit yang jadi (lulus + grade B), biaya afkir ditanggung unit yang jadi, laporan menampilkan "biaya akibat reject/rework" sebagai informasi. Perlu konfirmasi client. Aturan ini harus mudah diganti.
