@@ -86,6 +86,12 @@ export const Wo: CollectionConfig = {
         { name: 'kurang', type: 'number' },
       ],
     },
+    { name: 'lulus', label: 'Lulus QC', type: 'number', defaultValue: 0, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
+    { name: 'rework', label: 'Dikirim rework', type: 'number', defaultValue: 0, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
+    { name: 'afkir', label: 'Afkir', type: 'number', defaultValue: 0, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
+    { name: 'gradeB', label: 'Grade B', type: 'number', defaultValue: 0, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
+    { name: 'tanggalSelesai', label: 'Tanggal selesai', type: 'date', admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
+    { name: 'bulanSelesai', label: 'Bulan selesai (YYYY-MM)', type: 'text', index: true, admin: { readOnly: true }, access: { create: tidakBoleh, update: tidakBoleh } },
     { name: 'bomVsAktual', label: 'Resep standar vs aktual', type: 'json', virtual: true, admin: { readOnly: true } },
   ],
 }

@@ -3,6 +3,7 @@ import * as migration_20261224_021246_master_data from './20261224_021246_master
 import * as migration_20261224_021449_inventory from './20261224_021449_inventory';
 import * as migration_20261224_021843_wo from './20261224_021843_wo';
 import * as migration_20261224_022046_hasil_kerja from './20261224_022046_hasil_kerja';
+import * as migration_20261224_022253_qc from './20261224_022253_qc';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261224_022046_hasil_kerja.up,
     down: migration_20261224_022046_hasil_kerja.down,
-    name: '20261224_022046_hasil_kerja'
+    name: '20261224_022046_hasil_kerja',
+  },
+  {
+    up: migration_20261224_022253_qc.up,
+    down: migration_20261224_022253_qc.down,
+    name: '20261224_022253_qc'
   },
 ];

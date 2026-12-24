@@ -80,6 +80,7 @@ export interface Config {
     wo: Wo;
     'pemakaian-bahan': PemakaianBahan;
     'hasil-kerja': HasilKerja;
+    qc: Qc;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -100,6 +101,7 @@ export interface Config {
     wo: WoSelect<false> | WoSelect<true>;
     'pemakaian-bahan': PemakaianBahanSelect<false> | PemakaianBahanSelect<true>;
     'hasil-kerja': HasilKerjaSelect<false> | HasilKerjaSelect<true>;
+    qc: QcSelect<false> | QcSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -317,6 +319,12 @@ export interface Wo {
         id?: string | null;
       }[]
     | null;
+  lulus?: number | null;
+  rework?: number | null;
+  afkir?: number | null;
+  gradeB?: number | null;
+  tanggalSelesai?: string | null;
+  bulanSelesai?: string | null;
   bomVsAktual?:
     | {
         [k: string]: unknown;
@@ -357,6 +365,23 @@ export interface HasilKerja {
   catatan?: string | null;
   tarif?: number | null;
   upah?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "qc".
+ */
+export interface Qc {
+  id: number;
+  wo: number | Wo;
+  lulus?: number | null;
+  rework?: number | null;
+  tahapRework?: (number | null) | Tahap;
+  afkir?: number | null;
+  gradeB?: number | null;
+  tanggal: string;
+  catatan?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -435,6 +460,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'hasil-kerja';
         value: number | HasilKerja;
+      } | null)
+    | ({
+        relationTo: 'qc';
+        value: number | Qc;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -645,6 +674,12 @@ export interface WoSelect<T extends boolean = true> {
         kurang?: T;
         id?: T;
       };
+  lulus?: T;
+  rework?: T;
+  afkir?: T;
+  gradeB?: T;
+  tanggalSelesai?: T;
+  bulanSelesai?: T;
   bomVsAktual?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -675,6 +710,22 @@ export interface HasilKerjaSelect<T extends boolean = true> {
   catatan?: T;
   tarif?: T;
   upah?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "qc_select".
+ */
+export interface QcSelect<T extends boolean = true> {
+  wo?: T;
+  lulus?: T;
+  rework?: T;
+  tahapRework?: T;
+  afkir?: T;
+  gradeB?: T;
+  tanggal?: T;
+  catatan?: T;
   updatedAt?: T;
   createdAt?: T;
 }

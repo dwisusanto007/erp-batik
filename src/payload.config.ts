@@ -11,6 +11,7 @@ import { Sku } from './collections/Sku'
 import { Lot, PergerakanStok } from './collections/Inventory'
 import { PemakaianBahan, Wo } from './collections/Wo'
 import { HasilKerja } from './collections/HasilKerja'
+import { Qc } from './collections/Qc'
 import { rekapUpah } from './lib/upah'
 import { roleOf } from './access'
 
@@ -24,7 +25,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Tahap, JenisBatik, Motif, BahanBaku, Pengrajin, TarifUpah, Sku, Lot, PergerakanStok, Wo, PemakaianBahan, HasilKerja],
+  collections: [Users, Tahap, JenisBatik, Motif, BahanBaku, Pengrajin, TarifUpah, Sku, Lot, PergerakanStok, Wo, PemakaianBahan, HasilKerja, Qc],
   endpoints: [
     {
       // GET /api/rekap-upah?dari=YYYY-MM-DD&sampai=YYYY-MM-DD
