@@ -30,7 +30,11 @@ Hasil sesi grilling. Status: DRAFT, belum ada kode.
 
 - Hak akses (L = lihat, U = ubah/input): Pemilik lihat semua, hanya Pemilik yang tutup bulan dan buka kunci. Admin: master data, stok, WO, upah, input overhead. Pengawas: input progres tahap dan hasil kerja, tanpa harga/HPP/upah. Gudang: stok bahan dan produk jadi. QC: input QC. Dashboard dibatasi per peran. Pengrajin tidak punya akun, hasil kerjanya diinput pengawas.
 - Tidak ada penghapusan permanen, hanya arsip.
+- WO dihitung di bulan saat unit terakhirnya lolos QC (termasuk hasil Rework). Disepakati internal, dicatat untuk diubah jika client meminta.
+- Tarif Upah dipakai per catatan Hasil Kerja (tarif saat dicatat), jadi satu WO bisa memuat tarif berbeda antar catatan. Menunggu konfirmasi client (lihat bagian Terbuka).
 
 ## Terbuka (menunggu client)
 
 - **Biaya reject dan rework dalam HPP.** Usulan sementara: total biaya WO dibagi rata ke unit yang jadi (lulus + grade B), biaya afkir ditanggung unit yang jadi, laporan menampilkan "biaya akibat reject/rework" sebagai informasi. Perlu konfirmasi client. Aturan ini harus mudah diganti.
+- **Tarif Upah berubah di tengah WO.** Usulan sementara: tarif saat Hasil Kerja dicatat dipakai per catatan, tanpa mengubah catatan lama. Tanyakan ke client apakah satu WO harus memakai satu tarif dari awal sampai akhir.
+- **Bulan perhitungan WO.** Dipakai sementara: bulan saat unit terakhir lolos QC. Ubah bila client meminta dasar lain, misalnya tanggal WO dibuat atau tanggal selesai Tahap terakhir.
